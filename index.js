@@ -15,6 +15,7 @@ connectDB();
 
 // Rate Limiting (Conditional - Disabled in Dev for rapid testing)
 if (process.env.NODE_ENV === 'production') {
+    app.set('trust proxy', 1); // Trust the proxy load balancer (e.g. Render) to resolve client IP correctly
     const limiter = rateLimit({
         windowMs: 15 * 60 * 1000, 
         max: 100, 
